@@ -350,7 +350,8 @@ function setData(d,keep){
  buildGroups();computeDeals();S.date=d.date;
  if(S.chain&&!m[S.chain]){S.chain=null;S.cq='';}
  const ci=cities.find(x=>x.code===S.city);
- $('#meta').textContent=`Данни за ${d.date} · ${ci?ci.name:'цялата страна'} · ${rows.length} продукта · ${chains.length} вериги · източник КЗП`;
+ const old={};rows.forEach(r=>{if(r.asof)old[r.chain]=r.asof;});const oc=Object.entries(old).map(([n,a])=>`${n} (към ${a})`);
+ $('#meta').textContent=`Данни за ${d.date} · ${ci?ci.name:'цялата страна'} · ${rows.length} продукта · ${chains.length} вериги · източник КЗП`+(oc.length?` · по-стари данни: ${oc.join(', ')}`:'');
  S.page=0;render(keep);
 }
 function loadData(){

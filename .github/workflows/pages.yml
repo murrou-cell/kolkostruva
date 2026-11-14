@@ -33,7 +33,7 @@ jobs:
           mkdir -p _data
           code=$(curl -s -o _data/hist.json -w '%{http_code}' https://murrou-cell.github.io/kolkostruva/data/hist.json)
           if [ "$code" = 404 ]; then rm -f _data/hist.json; echo "backfill=14" >> "$GITHUB_OUTPUT"
-          elif [ "$code" = 200 ]; then echo "backfill=3" >> "$GITHUB_OUTPUT"
+          elif [ "$code" = 200 ]; then echo "backfill=7" >> "$GITHUB_OUTPUT"
           else echo "unexpected status $code, refusing to reset history"; exit 1; fi
       - name: Fetch and reduce the latest КЗП data
         env:
